@@ -1,504 +1,616 @@
 <!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Manu D – System Administrator</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@300;400;500;700&amp;display=swap"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" media="print" onload="this.media='all'"/>
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@300;400;500;700&amp;display=swap"/>
-    </noscript>
-    <link href="css/font-awesome/css/all.min.css?ver=1.2.1" rel="stylesheet">
-    <link href="css/mdb.min.css?ver=1.2.1" rel="stylesheet">
-    <link href="css/aos.css?ver=1.2.1" rel="stylesheet">
-    <link href="css/main.css?ver=1.2.1" rel="stylesheet">
-    <noscript>
-      <style type="text/css">
-        [data-aos] {
-            opacity: 1 !important;
-            transform: translate(0) scale(1) !important;
-        }
-      </style>
-    </noscript>
-  </head>
-  <body class="bg-light" id="top">
-    <!-- Live Terminal Background Canvas -->
-    <canvas id="terminal-bg"></canvas>
-    <script>
-    (function() {
-      const canvas = document.getElementById('terminal-bg');
-      const ctx = canvas.getContext('2d');
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manu D – System Administrator</title>
+  <meta name="description" content="Manu D – System Administrator with 4+ years of enterprise IT infrastructure experience at Tata Consultancy Services.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="css/font-awesome/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#030604; --bg-2:#071009; --card:#0a1510; --card-2:#0d1c14;
+      --green:#22c55e; --neon:#39ff14; --lime:#a3e635; --dim:#14532d;
+      --text:#d1fae5; --muted:#86a896; --line:rgba(57,255,20,.18);
+      --radius:16px; --glow:0 0 22px rgba(57,255,20,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    body::selection{background:var(--neon);color:#000}
+    h1,h2,h3,h4{font-family:Poppins,Roboto,sans-serif;margin:0 0 .5rem;line-height:1.25;color:#ecfdf5}
+    a{color:var(--neon);text-decoration:none}
+    a:hover{text-decoration:underline}
+    section{padding:96px 0;position:relative}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+    .mono{font-family:"JetBrains Mono",monospace}
 
-      const commands = [
-        '$ systemctl status nginx',
-        'Active: active (running) since Mon 2024-01-15',
-        '$ top -bn1 | grep "Cpu(s)"',
-        '%Cpu(s):  2.3 us,  0.8 sy,  0.0 ni, 96.5 id',
-        '$ df -h | grep /dev/sd',
-        '/dev/sda1  500G  120G  380G  24% /',
-        '$ netstat -tulnp | grep LISTEN',
-        'tcp  0.0.0.0:22   0.0.0.0:*   LISTEN  sshd',
-        'tcp  0.0.0.0:443  0.0.0.0:*   LISTEN  nginx',
-        '$ vmware-cmd --list',
-        '/vmfs/volumes/datastore1/rhel8/rhel8.vmx',
-        '$ zabbix_get -s 192.168.1.10 -k system.cpu.load',
-        '0.24',
-        '$ qualys-scan --target 10.0.0.0/24 --type vuln',
-        '[INFO] Scanning 254 hosts...',
-        '[OK] 7 critical CVEs found. Remediation started.',
-        '$ splunk search "index=syslog severity=CRITICAL"',
-        'Retrieving events... 0 results in last 24h OK',
-        '$ commvault backup --job daily-full --status',
-        'Job: 4821 | Completed | Data: 52.3 TB',
-        '$ intune-report --devices --os Windows',
-        'Total: 1547 | Compliant: 1543 | Non-compliant: 4',
-        '$ jamf policy --target all-macs --event checkin',
-        'Sending policy to 312 macOS devices...',
-        '$ python3 lidar_validate.py --input sensor_data/',
-        'Processing 18432 frames... Accuracy: 99.2%',
-        '$ prtg-alert --last 24h --severity critical',
-        'No critical alerts in last 24 hours. OK',
-        '$ nutanix-cli vm list --powerstate on',
-        '42 VMs running | 3 paused | 0 errors',
-        '$ cyberark-vault list-accounts --safe IT-Prod',
-        'Accounts: 84 | Last rotation: 2024-01-14 OK',
-        '$ nexpose scan --site "Internal-Network"',
-        'Hosts discovered: 1247 | Vulns: 12 critical',
-        '$ uptime',
-        'up 347 days, 12:34 | load avg: 0.12 0.10 0.09',
-        '$ ansible-playbook hardening.yml --check',
-        'PLAY [Apply OS Hardening]',
-        'ok: [web-srv-01] | ok: [web-srv-02]',
-        'PLAY RECAP: 12 ok, 0 changed, 0 failed',
-        '$ snow-incident --list --priority 1',
-        'INC0042817  P1  Resolved  DB Server Unreachable',
-        '$ ipam-query --subnet 192.168.0.0/16',
-        'Total: 65534 | Used: 41832 | Free: 23702',
-        '$ active-directory-query --user manu.d',
-        'CN=Manu D,OU=IT,DC=corp,DC=local',
-        'memberOf: Domain Admins, IT-Infrastructure',
-        '$ tail -f /var/log/syslog | grep ERROR',
-        '[OK] No errors in last 500 lines.',
-        '$ hyper-v Get-VM | Select Name,State',
-        'WIN-APP-01    Running',
-        'WIN-DB-02     Running',
-        'RHEL-MON-01   Running',
-      ];
+    /* ---------- BACKGROUND LAYERS ---------- */
+    #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+    .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(57,255,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);animation:gridMove 18s linear infinite}
+    @keyframes gridMove{to{background-position:56px 56px}}
+    .scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.35}
+    .cursor-glow{position:fixed;width:360px;height:360px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(57,255,20,.12),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
 
-      let lines = [];
+    /* ---------- NAV ---------- */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s,padding .3s}
+    .nav.scrolled{background:rgba(3,6,4,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+    .nav-inner{max-width:1160px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:"JetBrains Mono",monospace;font-weight:600;color:#fff;font-size:1.05rem}
+    .brand span{color:var(--neon)}
+    .brand .cursor{display:inline-block;width:9px;height:1.1em;background:var(--neon);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{color:#a7c9b5;font-size:.9rem;font-weight:500;position:relative;padding:4px 0}
+    .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--neon);box-shadow:var(--glow);transition:width .3s}
+    .nav-links a:not(.btn):hover{color:#fff;text-decoration:none}
+    .nav-links a:not(.btn):hover::after{width:100%}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,color .25s,background .25s;cursor:pointer;font-family:inherit}
+    .btn:hover{transform:translateY(-3px);text-decoration:none}
+    .btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+    .btn:hover::after{left:125%}
+    .btn-primary{background:var(--neon);color:#021207;box-shadow:0 0 0 rgba(57,255,20,0)}
+    .btn-primary:hover{color:#021207;box-shadow:0 0 28px rgba(57,255,20,.6)}
+    .btn-ghost{border-color:rgba(57,255,20,.45);color:var(--neon);background:rgba(57,255,20,.04)}
+    .btn-ghost:hover{background:rgba(57,255,20,.12);color:var(--neon);box-shadow:var(--glow)}
+    .btn-sm{padding:9px 16px;font-size:.85rem}
 
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+    /* ---------- HERO ---------- */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+    .kicker{font-family:"JetBrains Mono",monospace;color:var(--neon);font-size:.85rem;letter-spacing:.06em;margin-bottom:18px;display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(57,255,20,.05)}
+    .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.7)}50%{box-shadow:0 0 0 9px rgba(57,255,20,0)}}
+    .hero h1{font-size:4.2rem;font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 0 30px rgba(57,255,20,.25)}
+    .hero h1 .glow{color:var(--neon);text-shadow:0 0 18px rgba(57,255,20,.8),0 0 40px rgba(57,255,20,.4);animation:neon 3s ease-in-out infinite}
+    @keyframes neon{0%,100%{opacity:1}50%{opacity:.82}}
+    .typed{font-family:"JetBrains Mono",monospace;color:#bbf7d0;font-size:1.02rem;min-height:2.6em;margin:10px 0 18px}
+    .typed .caret{display:inline-block;width:9px;height:1.1em;background:var(--neon);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+    .hero .summary{color:var(--muted);max-width:580px;margin-bottom:30px}
+    .ctas{display:flex;flex-wrap:wrap;gap:14px}
+    .socials{display:flex;gap:12px;margin-top:34px}
+    .socials a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);color:var(--neon);transition:all .3s}
+    .socials a:hover{background:var(--neon);color:#021207;transform:translateY(-4px) rotate(-4deg);box-shadow:var(--glow);text-decoration:none}
 
-      function initLines() {
-        lines = [];
-        const maxLines = Math.floor(canvas.height / 16) + 10;
-        for (let i = 0; i < maxLines; i++) {
-          lines.push({
-            text: commands[Math.floor(Math.random() * commands.length)],
-            x: Math.random() * (canvas.width - 420),
-            y: Math.random() * canvas.height,
-            speed: 0.15 + Math.random() * 0.45,
-            alpha: 0.40 + Math.random() * 0.20,
-            size: 10 + Math.floor(Math.random() * 3),
-            color: Math.random() > 0.15 ? '#00ff41' : '#00ccff',
-          });
-        }
-      }
+    .avatar-wrap{position:relative;justify-self:center;width:340px;height:340px}
+    .avatar-ring{position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(from 0deg,var(--neon),transparent 30%,var(--green) 55%,transparent 80%,var(--neon));animation:spin 6s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .avatar-img{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(57,255,20,.25)}
+    .avatar-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.9) contrast(1.05)}
+    .avatar-img::after{content:"";position:absolute;left:0;right:0;height:50px;top:-50px;background:linear-gradient(transparent,rgba(57,255,20,.35),transparent);animation:scan 3.2s linear infinite}
+    @keyframes scan{to{top:110%}}
+    .orbit{position:absolute;inset:-60px;border-radius:50%;border:1px dashed rgba(57,255,20,.25);animation:spin 40s linear infinite reverse}
+    .orbit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--neon);box-shadow:0 0 14px var(--neon)}
+    .chip{position:absolute;background:rgba(5,14,8,.85);border:1px solid var(--line);color:#d9f99d;padding:10px 14px;border-radius:12px;font-family:"JetBrains Mono",monospace;font-size:.8rem;display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
+    .chip i{color:var(--neon)}
+    .chip.c1{top:10%;left:-70px}
+    .chip.c2{bottom:14%;right:-60px;animation-delay:-2.4s}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .scroll-cue::after{content:"";width:2px;height:34px;background:linear-gradient(var(--neon),transparent);animation:drip 1.8s ease-in-out infinite}
+    @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#0a0f0a';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    /* ---------- MARQUEE ---------- */
+    .marquee{border-block:1px solid var(--line);background:rgba(57,255,20,.03);overflow:hidden;position:relative;z-index:2;padding:16px 0}
+    .marquee-track{display:flex;gap:44px;width:max-content;animation:marq 30s linear infinite}
+    .marquee-track span{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:.95rem;white-space:nowrap}
+    .marquee-track span::before{content:"◆ ";color:var(--neon)}
+    @keyframes marq{to{transform:translateX(-50%)}}
 
-        // Subtle grid
-        ctx.strokeStyle = 'rgba(0,255,65,0.04)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 40) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-        }
-        for (let y = 0; y < canvas.height; y += 40) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-        }
+    /* ---------- STATS ---------- */
+    .stats{margin-top:-10px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .stat{position:relative;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center;overflow:hidden;transition:transform .3s,box-shadow .3s}
+    .stat:hover{transform:translateY(-6px);box-shadow:var(--glow)}
+    .stat::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(57,255,20,.15),transparent 70%);transform:translateX(-100%);transition:transform .9s}
+    .stat:hover::before{transform:translateX(100%)}
+    .stat-num{font-family:Poppins,sans-serif;font-size:2.6rem;font-weight:700;color:var(--neon);text-shadow:0 0 18px rgba(57,255,20,.45)}
+    .stat-label{color:var(--muted);font-size:.9rem;margin-top:4px}
 
-        lines.forEach(line => {
-          ctx.globalAlpha = line.alpha;
-          ctx.fillStyle = line.color;
-          ctx.font = line.size + 'px "Courier New", monospace';
-          ctx.fillText(line.text, line.x, line.y);
-          line.y += line.speed;
-          if (line.y > canvas.height + 20) {
-            line.y = -20;
-            line.x = Math.random() * (canvas.width - 420);
-            line.text = commands[Math.floor(Math.random() * commands.length)];
-            line.speed = 0.15 + Math.random() * 0.45;
-            line.alpha = 0.04 + Math.random() * 0.12;
-          }
-        });
+    /* ---------- SECTION HEADERS ---------- */
+    .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--neon);letter-spacing:.04em;display:inline-block;margin-bottom:10px}
+    .eyebrow::before{content:"// "}
+    .section-title{font-size:2.3rem;color:#fff;margin-bottom:10px}
+    .section-title .hl{background:linear-gradient(90deg,var(--neon),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section-sub{color:var(--muted);margin-bottom:44px;max-width:640px}
 
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(draw);
-      }
+    /* ---------- ABOUT ---------- */
+    .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start}
+    .about-grid p{color:#b4d3c1;margin:0 0 1.1rem}
+    .about-grid p strong{color:#fff}
+    .panel{background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden}
+    .panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--neon),transparent);box-shadow:var(--glow)}
+    .fact{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed rgba(57,255,20,.15);transition:transform .3s,padding .3s}
+    .fact:hover{transform:translateX(6px)}
+    .fact:last-child{border-bottom:0}
+    .fact i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(57,255,20,.1);color:var(--neon);flex:0 0 40px;border:1px solid var(--line)}
+    .fact small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-family:"JetBrains Mono",monospace}
+    .fact a,.fact span{color:#ecfdf5;font-weight:500}
 
-      window.addEventListener('resize', () => { resize(); initLines(); });
-      resize();
-      initLines();
-      draw();
-    })();
-    </script>
+    /* ---------- SKILLS ---------- */
+    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
+    .skill-card{position:relative;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px;overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s,border-color .3s}
+    .skill-card:hover{border-color:rgba(57,255,20,.6);box-shadow:var(--glow)}
+    .skill-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(57,255,20,.18),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+    .skill-card:hover::after{opacity:1}
+    .skill-card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#021207;background:var(--neon);margin-bottom:16px;box-shadow:0 0 18px rgba(57,255,20,.45);transition:transform .4s}
+    .skill-card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+    .skill-card h3{font-size:1.04rem;color:#fff}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .tag{font-family:"JetBrains Mono",monospace;font-size:.74rem;padding:5px 10px;border-radius:7px;background:rgba(57,255,20,.07);color:#bbf7d0;border:1px solid rgba(57,255,20,.2);transition:all .25s}
+    .tag:hover{background:var(--neon);color:#021207;border-color:var(--neon)}
 
-    <header class="d-print-none">
-      <div class="container text-center text-lg-left">
-        <div class="pt-4 clearfix">
-          <h1 class="site-title mb-0">Manu D</h1>
-          <div class="site-nav">
-            <nav role="navigation">
-              <ul class="nav justify-content-center">
-                <li class="nav-item"><a class="nav-link" href="#about" title="About"><span class="menu-title">About</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="#skills" title="Skills"><span class="menu-title">Skills</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="#experience" title="Experience"><span class="menu-title">Experience</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="#education" title="Education"><span class="menu-title">Education</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="#certifications" title="Certifications"><span class="menu-title">Certifications</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact" title="Contact"><span class="menu-title">Contact</span></a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
+    /* ---------- EXPERIENCE ---------- */
+    .timeline{position:relative;padding-left:44px;max-width:960px}
+    .timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(var(--neon),var(--dim));box-shadow:0 0 12px rgba(57,255,20,.5);transform-origin:top;transform:scaleY(0);transition:transform 2s ease}
+    .timeline.in::before{transform:scaleY(1)}
+    .job{position:relative;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:box-shadow .3s,border-color .3s}
+    .job:hover{border-color:rgba(57,255,20,.5);box-shadow:var(--glow)}
+    .job::before{content:"";position:absolute;left:-44px;top:36px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--neon);box-shadow:0 0 14px var(--neon);animation:nodepulse 2.2s ease-in-out infinite}
+    @keyframes nodepulse{0%,100%{box-shadow:0 0 6px var(--neon)}50%{box-shadow:0 0 22px var(--neon)}}
+    .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:6px}
+    .job-title{font-size:1.3rem;color:#fff}
+    .job-company{color:var(--muted);font-weight:500}
+    .badge{align-self:flex-start;font-family:"JetBrains Mono",monospace;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(57,255,20,.12);color:var(--neon);border:1px solid var(--line)}
+    .job-tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+    .group-title{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--lime);font-size:.85rem;margin:20px 0 4px;letter-spacing:.02em}
+    .group-title::before{content:"▸ ";color:var(--neon)}
+    .job ul{margin:6px 0 0;padding-left:20px;color:#b4d3c1}
+    .job li{margin-bottom:9px}
+    .job li strong{color:#fff}
+    .job li::marker{color:var(--neon)}
+
+    /* ---------- EDU & CERTS ---------- */
+    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .card{position:relative;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .3s,box-shadow .3s,border-color .3s}
+    .card:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:rgba(57,255,20,.5)}
+    .card .meta{font-family:"JetBrains Mono",monospace;color:var(--neon);font-size:.82rem;margin-bottom:8px}
+    .card p{color:#b4d3c1}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .cert{position:relative;display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+    .cert:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--glow);border-color:rgba(57,255,20,.55)}
+    .cert i{font-size:1.7rem;color:var(--neon);margin-top:2px;filter:drop-shadow(0 0 8px rgba(57,255,20,.6));animation:twinkle 3s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    .cert h4{font-size:.98rem;color:#fff;margin:0 0 4px}
+    .cert small{color:var(--muted)}
+
+    /* ---------- CONTACT ---------- */
+    .contact{background:linear-gradient(180deg,transparent,rgba(57,255,20,.04) 40%,transparent)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+    .contact-info p{color:var(--muted)}
+    form{position:relative;background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:0 0 50px rgba(0,0,0,.6)}
+    form::before{content:"> sending_message.sh";position:absolute;top:-12px;left:22px;background:var(--bg);padding:0 8px;color:var(--neon);font-family:"JetBrains Mono",monospace;font-size:.78rem}
+    .field{margin-bottom:18px}
+    .field label{display:block;font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;margin-bottom:7px;color:var(--lime)}
+    .field input,.field textarea{width:100%;padding:13px 15px;background:#040a06;border:1px solid rgba(57,255,20,.25);border-radius:10px;font:inherit;color:#ecfdf5;transition:border .25s,box-shadow .25s,background .25s}
+    .field input:focus,.field textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 4px rgba(57,255,20,.12),var(--glow);background:#050d08}
+    form .btn{width:100%;justify-content:center}
+    .status{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--neon);min-height:1.2em}
+
+    footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem;position:relative;z-index:2;background:var(--bg)}
+    footer .mono{color:var(--neon)}
+    .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:12px;background:var(--neon);color:#021207;display:grid;place-items:center;z-index:60;box-shadow:var(--glow);opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;pointer-events:none}
+    .to-top.show{opacity:1;transform:none;pointer-events:auto}
+    .to-top:hover{color:#021207;transform:translateY(-4px)}
+
+    /* ---------- REVEAL ---------- */
+    .reveal{opacity:0;transform:translateY(34px);filter:blur(4px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+    .reveal.in{opacity:1;transform:none;filter:none}
+    .slide-left{opacity:0;transform:translateX(-60px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+    .slide-right{opacity:0;transform:translateX(60px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+    .slide-left.in,.slide-right.in{opacity:1;transform:none}
+    .li-reveal li{opacity:0;transform:translateX(-14px);transition:opacity .6s,transform .6s}
+    .li-reveal.in li{opacity:1;transform:none}
+    .li-reveal.in li:nth-child(1){transition-delay:.1s}.li-reveal.in li:nth-child(2){transition-delay:.25s}.li-reveal.in li:nth-child(3){transition-delay:.4s}.li-reveal.in li:nth-child(4){transition-delay:.55s}
+    .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+    .flip{opacity:0;transform:perspective(800px) rotateX(-30deg);transition:opacity .8s,transform .8s}
+    .flip.in{opacity:1;transform:none}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:980px){
+      .hero-grid,.about-grid,.contact-grid,.edu-grid{grid-template-columns:1fr}
+      .hero h1{font-size:3.2rem}
+      .avatar-wrap{width:270px;height:270px;order:-1}
+      .chip{display:none}
+      .skill-grid,.cert-grid{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:1fr 1fr}
+      .nav-links .hide-sm{display:none}
+    }
+    @media (max-width:640px){
+      section{padding:72px 0}
+      .skill-grid,.cert-grid,.stats{grid-template-columns:1fr}
+      .hero h1{font-size:2.5rem}
+      .section-title{font-size:1.8rem}
+      .nav-links a:not(.btn):not(.hide-sm){display:none}
+      .timeline{padding-left:30px}
+      .job::before{left:-30px}
+      .timeline::before{left:6px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      .reveal,.slide-left,.slide-right,.flip,.li-reveal li{opacity:1!important;transform:none!important;filter:none!important}
+      #fx,.grid-bg,.scanlines,.cursor-glow{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">manu<span>.</span>d<span class="cursor"></span></a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a class="hide-sm" href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="Manu.D.CV.pdf"><i class="fas fa-download"></i> CV</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal in"><span class="dot"></span> Available for System Administration roles</span>
+      <h1 class="reveal in d1">Manu D</h1>
+      <div class="typed reveal in d2"><span id="typed"></span><span class="caret"></span></div>
+      <p class="summary reveal in d3">4+ years of enterprise IT infrastructure experience at Tata Consultancy Services, administering 150+ production servers across Windows Server, RHEL Linux and macOS.</p>
+      <div class="ctas reveal in d3">
+        <a class="btn btn-primary" href="#contact"><i class="fas fa-terminal"></i> Get in touch</a>
+        <a class="btn btn-ghost" href="Manu.D.CV.pdf"><i class="fas fa-download"></i> Download CV</a>
       </div>
-    </header>
-    <div class="page-content">
-      <div class="container">
-        <div class="resume-container">
-
-          <!-- INTRO / HERO -->
-          <div class="shadow-1-strong bg-white my-5" id="intro">
-            <div class="bg-info text-white">
-              <div class="cover bg-image"><img src="images/header-background.jpg"/>
-                <div class="mask" style="background-color: rgba(0, 0, 0, 0.7);backdrop-filter: blur(2px);">
-                  <div class="text-center p-5">
-                    <div class="avatar"><img src="images/avatar.jpeg" width="170" height="170"/></div>
-                    <div class="header-bio mt-3">
-                      <div data-aos="zoom-in" data-aos-delay="0">
-                        <h2 class="h1">Manu D</h2>
-                        <p>System Administrator &middot; Nearly 5 Years Enterprise IT Experience</p>
-                      </div>
-                      <div class="header-social mb-3 d-print-none" data-aos="zoom-in" data-aos-delay="200">
-                        <nav role="navigation">
-                          <ul class="nav justify-content-center">
-                            <li class="nav-item"><a class="nav-link" href="https://shadowkrish.github.io/manud.github.io/" title="Github"><i class="fab fa-github"></i><span class="menu-title sr-only">Github</span></a></li>
-                            <li class="nav-item"><a class="nav-link" href="https://www.linkedin.com/in/manu-d-a41522283/" title="LinkedIn"><i class="fab fa-linkedin"></i><span class="menu-title sr-only">LinkedIn</span></a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                      <div class="d-print-none">
-                        <a class="btn btn-outline-light btn-lg shadow-sm mt-1 me-3" href="Manu.D.CV.pdf" data-aos="fade-right" data-aos-delay="700">Download CV</a>
-                        <a class="btn btn-info btn-lg shadow-sm mt-1" href="#contact" data-aos="fade-left" data-aos-delay="700">Hire Me</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ABOUT -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="about">
-            <div class="about-section">
-              <div class="row">
-                <div class="col-md-6">
-                  <h2 class="h2 fw-light mb-4">About Me</h2>
-                  <p>Hello! I'm <strong>Manu D</strong>, a System Administrator with <strong>4+ years of enterprise IT infrastructure experience</strong> at Tata Consultancy Services, administering <strong>150+ production servers</strong> across Windows Server, RHEL Linux and macOS at <strong>99.9% availability</strong>.</p>
-                  <p>Experienced in Active Directory and Group Policy administration, Microsoft Azure hybrid infrastructure, IIS web applications, and VMware, Nutanix AHV and Hyper-V virtualization. Supports <strong>1,200+ VDI machines</strong> and Microsoft Intune endpoint administration under Azure L1 access. Works in privileged access management with CyberArk, vulnerability management with Qualys and Rapid7, backup with Commvault and Veritas NetBackup, and monitoring with Splunk and IBM QRadar. Reduced security incidents by <strong>30%</strong> and manual operational effort by <strong>40%</strong> through security hardening and PowerShell/Python automation.</p>
-                </div>
-                <div class="col-md-5 offset-lg-1">
-                  <div class="row mt-2">
-                    <h2 class="h2 fw-light mb-4">Bio</h2>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="far fa-envelope pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Email</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2"><a href="mailto:manu.d.rise@gmail.com">manu.d.rise@gmail.com</a></div>
-                    </div>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="fas fa-phone pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Phone</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2">+91 9344592287</div>
-                    </div>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="fas fa-map-marker-alt pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Location</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2">Kanyakumari, Tamil Nadu, India</div>
-                    </div>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="fas fa-briefcase pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Experience</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2">4+ Years</div>
-                    </div>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="fas fa-building pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Current Employer</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2">Tata Consultancy Services</div>
-                    </div>
-                    <div class="col-sm-5">
-                      <div class="pb-2 fw-bolder"><i class="fas fa-language pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Languages</div>
-                    </div>
-                    <div class="col-sm-7">
-                      <div class="pb-2">English, Tamil, Malayalam</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-                    <!-- SKILLS -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="skills">
-            <div class="skills-section">
-              <h2 class="h2 fw-light mb-4">Technical Skills</h2>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="mb-3"><span class="fw-bolder">Windows Server & Infrastructure</span>
-                    <div class="pb-2">Windows Server 2012 R2 / 2016 / 2019; Active Directory Domain Services (AD DS) and user and group administration; Group Policy (GPO) management and troubleshooting; DNS; DHCP; IPAM (TCPWave); FSMO roles and AD replication; domain controller management; server provisioning, lifecycle management, capacity planning and decommissioning; PowerShell remoting; Windows Server hardening; performance troubleshooting; Windows Event Viewer and event-log troubleshooting; Performance Monitor</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Linux Administration</span>
-                    <div class="pb-2">Red Hat Enterprise Linux (RHEL); user and group management; file permissions; sudoers; SSH; systemd, systemctl and journalctl; process and service management; LVM; XFS and ext4; NFS; GRUB and boot troubleshooting; SELinux and FirewallD; YUM, DNF and RPM; disk, CPU and memory troubleshooting; Linux log analysis; cron job scheduling</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">EUC & Endpoint Management</span>
-                    <div class="pb-2">VDI administration (1,200+ machines); Microsoft Intune (Azure L1 access: asset tracking, encryption, policies, groups); Windows Autopilot; Microsoft Configuration Manager (SCCM / MECM); Windows Autopatch; device enrollment, compliance and configuration profiles; Windows 10 / 11 administration and troubleshooting; Windows OS deployment and imaging; software distribution and application deployment; BitLocker device encryption; Jamf Pro; macOS administration; OS patch management; deskside hardware and software support</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Cybersecurity & Vulnerability Management</span>
-                    <div class="pb-2">Qualys; Rapid7 Nexpose; vulnerability assessment and remediation coordination; security hardening (Windows and Linux); CIS Benchmark and Microsoft security baseline; endpoint protection and EDR; threat detection; security event analysis; security incident investigation; patch compliance reporting</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Identity & Access Management (IAM) and Privileged Access Management (PAM)</span>
-                    <div class="pb-2">Active Directory; Microsoft Entra ID; CyberArk PAM (password vaulting, privileged session monitoring, account onboarding and offboarding); access provisioning and revocation; RBAC; user provisioning and deprovisioning; access reviews; Entra ID group management; LDAP and Kerberos; MFA and SSO</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Security Information and Event Management (SIEM) and Monitoring</span>
-                    <div class="pb-2">Splunk; IBM QRadar; Zabbix; PRTG; Azure Monitor; Log Analytics; centralized log management; alert investigation; log correlation; infrastructure health and performance monitoring; root cause analysis (RCA)</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Virtualization & VDI</span>
-                    <div class="pb-2">VMware ESXi / vCenter; Nutanix AHV / Prism; Microsoft Hyper-V; VM provisioning and administration; high availability; resource allocation and workload consolidation; virtual infrastructure monitoring; VM troubleshooting</div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="mb-3"><span class="fw-bolder">Backup, Storage & Disaster Recovery</span>
-                    <div class="pb-2">Commvault; Veritas NetBackup; Azure Backup; Azure Site Recovery; backup scheduling, monitoring and validation; restore testing; Recovery Point Objective (RPO) / Recovery Time Objective (RTO) compliance; business continuity; enterprise tape library operations and tape media management</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Networking</span>
-                    <div class="pb-2">TCP/IP; OSI model; subnetting; VLAN, routing and switching; firewall and VPN; proxy configuration; Windows Firewall rule management; SSL/TLS certificates; network connectivity and port troubleshooting; DNS and DHCP troubleshooting</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Hybrid Cloud</span>
-                    <div class="pb-2">Microsoft Azure IaaS (VMs, Virtual Networks (VNet), Network Security Groups (NSG), Azure Backup, Azure Site Recovery, Azure Monitor, Log Analytics, Microsoft Entra ID; Azure resource group and access management); AWS (EC2, IAM, VPC, S3, CloudWatch), supported by AWS Certified Solutions Architect – Associate and AWS Certified Security – Specialty</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">IT Operations & Service Management</span>
-                    <div class="pb-2">ServiceNow; ITIL v3/v4 incident, problem, change and service request management; major incident management; SLA / SLO management; capacity and availability management; CMDB; production support; incident escalation and stakeholder communication; SOP and runbook documentation; knowledge transfer; change implementation and maintenance window coordination</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Automation & Scripting</span>
-                    <div class="pb-2">PowerShell; Python; Bash; automated server health checks; configuration validation; operational reporting; routine administration automation; Windows Task Scheduler automation</div>
-                  </div>
-                  <div class="mb-3"><span class="fw-bolder">Web & Database Support</span>
-                    <div class="pb-2">Microsoft IIS (websites, application pools, bindings, SSL/TLS certificates, HTTP error troubleshooting, service dependencies); SQL Server Management Studio; basic SQL queries (SELECT, JOIN, WHERE); database connectivity and authentication troubleshooting; blocked session investigation; database disk space monitoring</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- EXPERIENCE -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="experience">
-            <div class="work-experience-section">
-              <h2 class="h2 fw-light mb-4">Work Experience</h2>
-              <div class="timeline">
-
-                <div class="timeline-card timeline-card-info" data-aos="fade-in" data-aos-delay="0">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">System Administrator <span class="text-muted h6">at Tata Consultancy Services (TCS)</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div class="text-muted text-small mb-3">December 2021 – Present &nbsp;|&nbsp; Tools: Azure, Nutanix AHV, VMware ESXi, Hyper-V, CyberArk, Commvault, NetBackup, Splunk, QRadar, Zabbix, PRTG, Qualys, Rapid7, Intune, ServiceNow</div>
-                    <ul>
-                      <li>Administered <strong>150+ production servers</strong> running Windows Server 2012 R2/2016/2019, RHEL Linux and macOS across provisioning, configuration, capacity planning, preventive maintenance and decommissioning, sustaining <strong>99.9% availability</strong> against SLA/SLO targets.</li>
-                      <li>Managed Active Directory, Group Policy, DNS, DHCP and IPAM (<strong>TCPWave</strong>) day to day using PowerShell; administered RHEL user and permission management, service configuration and YUM/RPM packages.</li>
-                      <li>Managed <strong>1,200+ VDI machines</strong> supporting training and project functions.</li>
-                      <li>Held Azure L1 access supporting Microsoft <strong>Intune</strong> administration, including asset tracking, encryption, policies and groups.</li>
-                      <li>Administered <strong>IIS</strong> websites and application pools, managing bindings and <strong>SSL/TLS</strong> certificates, and troubleshooting HTTP errors.</li>
-                      <li>Used <strong>SQL Server Management Studio</strong> (SSMS) and basic SQL queries in application support work.</li>
-                      <li>Provisioned and administered Microsoft <strong>Azure</strong> hybrid infrastructure, including Azure VMs, Virtual Networks, NSGs, Azure Backup, Azure Site Recovery and Microsoft Entra ID.</li>
-                      <li>Maintained and optimized <strong>VMware ESXi/vCenter</strong>, <strong>Microsoft Hyper-V</strong> and <strong>Nutanix AHV</strong> platforms, supporting high availability and workload consolidation.</li>
-                      <li>Managed identity and privileged access through <strong>CyberArk</strong> and Active Directory, covering account onboarding, password vaulting, session monitoring, and access provisioning and revocation.</li>
-                      <li>Reduced security incidents by <strong>30%</strong> through <strong>Qualys</strong> and <strong>Rapid7 Nexpose</strong> vulnerability assessments, coordinated OS patch cycles across 150+ systems, and security hardening.</li>
-                      <li>Automated server health checks, configuration validation and reporting with <strong>Python</strong> and <strong>PowerShell</strong>, reducing manual operational effort by <strong>40%</strong>.</li>
-                      <li>Implemented log aggregation, alerting and performance monitoring with <strong>Splunk</strong>, <strong>IBM QRadar</strong>, <strong>Zabbix</strong>, <strong>PRTG</strong>, Azure Monitor and Log Analytics, enabling earlier anomaly detection and faster incident response.</li>
-                      <li>Resolved P1/P2 infrastructure incidents through structured root cause analysis, leading bridge calls and coordinating escalations across infrastructure, network, application and security teams under ITIL processes in <strong>ServiceNow</strong>.</li>
-                      <li>Coordinated <strong>Commvault</strong> and <strong>Veritas NetBackup</strong> operations, including job scheduling and monitoring, backup validation, restore testing and RPO/RTO compliance checks, supporting disaster recovery and business continuity.</li>
-                      <li>Authored SOPs, runbooks and incident documentation, and delivered knowledge-transfer sessions to junior administrators and new joiners on environment architecture, tools and standard processes.</li>
-                    </ul>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-<!-- EDUCATION -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="education">
-            <div class="education-section">
-              <h2 class="h2 fw-light mb-4">Education</h2>
-              <div class="timeline">
-                <div class="timeline-card timeline-card-success" data-aos="fade-in" data-aos-delay="0">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">B.Sc. Computer Science <span class="text-muted h6">from Annai Velankanni College</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div class="text-muted text-small mb-3">2018 – 2021</div>
-                    <div>Completed a Bachelor of Science in Computer Science, building a strong foundation in computing principles, programming, networking, and systems administration.</div>
-                    <div class="mt-3">
-                      <strong style="color:#00ff41;">Academic Project:</strong> <span style="color:#ffffff;">Secure Text Communication System</span>
-                      <p class="mt-2" style="color:#e0e0e0;">Designed and developed an application that converts plain text messages into encrypted format before transmission to the receiver. Implemented a decryption mechanism requiring a dedicated program and key to decode the message, ensuring data confidentiality during communication. The project focused on basic cryptography concepts, secure data transfer, and controlled access to information.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CERTIFICATIONS -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="certifications">
-            <div class="education-section">
-              <h2 class="h2 fw-light mb-4">Certifications</h2>
-              <div class="timeline">
-                <div class="timeline-card timeline-card-warning" data-aos="fade-in" data-aos-delay="0">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">Jamf Certified Associate – Jamf Pro <span class="text-muted h6">by Jamf</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div>Certified in deploying, managing, and securing Apple devices at enterprise scale using Jamf Pro.</div>
-                  </div>
-                </div>
-                <div class="timeline-card timeline-card-warning" data-aos="fade-in" data-aos-delay="200">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">AZ-104: Microsoft Azure Administrator <span class="text-muted h6">by Microsoft</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div>Certified in implementing, managing, and monitoring Azure environments — identity, governance, storage, compute, and virtual networks.</div>
-                  </div>
-                </div>
-                <div class="timeline-card timeline-card-warning" data-aos="fade-in" data-aos-delay="400">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">AZ-900: Microsoft Azure Fundamentals <span class="text-muted h6">by Microsoft</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div>Foundational certification covering core Azure cloud concepts, services, pricing, SLAs, and compliance.</div>
-                  </div>
-                </div>
-                <div class="timeline-card timeline-card-warning" data-aos="fade-in" data-aos-delay="600">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">AWS Certified Security – Specialty <span class="text-muted h6">by Amazon Web Services</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div>Certified in securing AWS workloads — data protection, identity and access management, infrastructure security, logging, and incident response.</div>
-                  </div>
-                </div>
-                <div class="timeline-card timeline-card-warning" data-aos="fade-in" data-aos-delay="800">
-                  <div class="timeline-head px-4 pt-3">
-                    <div class="h5">AWS Certified Solutions Architect – Associate <span class="text-muted h6">by Amazon Web Services</span></div>
-                  </div>
-                  <div class="timeline-body px-4 pb-4">
-                    <div>Certified in designing resilient, scalable, and cost-optimized cloud architectures on AWS, including compute, networking, storage, security, and high-availability solutions following AWS architectural best practices.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CONTACT -->
-          <div class="shadow-1-strong bg-white my-5 p-5" id="contact">
-            <div class="contant-section">
-              <h2 class="h2 fw-light text mb-4">Contact</h2>
-              <div class="row mb-4">
-                <div class="col-md-5" data-aos="fade-left" data-aos-delay="200">
-                  <div class="mt-1">
-                    <div class="h6"><i class="fas fa-phone pe-2 text-muted" style="width:24px;opacity:0.85;"></i> +91 9344592287</div>
-                    <div class="h6"><i class="far fa-envelope pe-2 text-muted" style="width:24px;opacity:0.85;"></i> manu.d.rise@gmail.com</div>
-                    <div class="h6"><i class="fas fa-map-marker-alt pe-2 text-muted" style="width:24px;opacity:0.85;"></i> Kanyakumari, India</div>
-                  </div>
-                  <div class="mt-5 d-print-none">
-                    <!-- Success message -->
-                    <div data-fs-success style="display:none; padding: 12px 16px; margin-bottom: 16px; border: 1px solid #00ff41; border-radius: 6px; color: #00ff41; background: rgba(0,255,65,0.08); font-weight: 600;">
-                      ✅ Message sent! I'll get back to you soon.
-                    </div>
-                    <!-- Error message -->
-                    <div data-fs-error style="display:none; padding: 12px 16px; margin-bottom: 16px; border: 1px solid #ff4444; border-radius: 6px; color: #ff6666; background: rgba(255,68,68,0.08); font-weight: 600;">
-                      ❌ Something went wrong. Please try again.
-                    </div>
-
-                    <form id="contact-form">
-                      <div class="form-outline mb-4">
-                        <input type="text" id="name" name="name" class="form-control" placeholder=" " data-fs-field required/>
-                        <label class="form-label" for="name">Name</label>
-                        <span data-fs-error="name" style="color:#ff6666; font-size:0.8rem;"></span>
-                      </div>
-                      <div class="form-outline mb-4">
-                        <input type="email" id="email" name="email" class="form-control" placeholder=" " data-fs-field required/>
-                        <label class="form-label" for="email">Email address</label>
-                        <span data-fs-error="email" style="color:#ff6666; font-size:0.8rem;"></span>
-                      </div>
-                      <div class="form-outline mb-4">
-                        <textarea class="form-control" style="resize: none;" id="message" name="message" rows="4" placeholder=" " data-fs-field required></textarea>
-                        <label class="form-label" for="message">Message</label>
-                        <span data-fs-error="message" style="color:#ff6666; font-size:0.8rem;"></span>
-                      </div>
-                      <button class="btn btn-info btn-block mb-4" type="submit" data-fs-submit-btn>SEND</button>
-                    </form>
-
-                    <script>
-                      window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-                      formspree('initForm', { formElement: '#contact-form', formId: 'mvzvvzqz' });
-                    </script>
-                    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-                  </div>
-                </div>
-                <div class="col-md-7 d-print-none" data-aos="zoom-in" data-aos-delay="100">
-                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126282.44513792392!2d77.4897!3d8.0883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04ef44a9d49e5d%3A0x512d9b5ebf3b4a4a!2sKanyakumari%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1614183731149!5m2!1sen!2sin" width="500" height="400" style="border:0;width:100%;" allowfullscreen="" loading="lazy"></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+      <div class="socials reveal in d4">
+        <a href="https://www.linkedin.com/in/manu-d-a41522283/" title="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://shadowkrish.github.io/manud.github.io" title="Portfolio" target="_blank" rel="noopener"><i class="fas fa-globe"></i></a>
+        <a href="mailto:manu.d.rise@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
+    <div class="avatar-wrap reveal in d2">
+      <div class="orbit"></div>
+      <div class="avatar-ring"></div>
+      <div class="avatar-img"><img src="images/avatar_P.jpeg" alt="Manu D"></div>
+      <div class="chip c1"><i class="fas fa-server"></i> 150+ servers</div>
+      <div class="chip c2"><i class="fas fa-shield-alt"></i> 99.9% uptime</div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
 
-  <!--<footer class="pt-4 pb-4 text-muted text-center d-print-none">
-      <div class="container">
-        <div class="my-3">
-          <div class="h4">Manu D</div>
-          <div class="footer-nav">
-            <nav role="navigation">
-              <ul class="nav justify-content-center">
-                <li class="nav-item"><a class="nav-link" href="https://www.linkedin.com/" title="LinkedIn"><i class="fab fa-linkedin"></i><span class="menu-title sr-only">LinkedIn</span></a></li>
-                <li class="nav-item"><a class="nav-link" href="https://github.com/" title="Github"><i class="fab fa-github"></i><span class="menu-title sr-only">Github</span></a></li>
-              </ul>
-            </nav>
-          </div>
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track" id="marquee">
+    <span>Windows Server</span><span>RHEL Linux</span><span>Active Directory</span><span>Microsoft Azure</span><span>VMware ESXi</span><span>Nutanix AHV</span><span>CyberArk PAM</span><span>Qualys</span><span>Rapid7</span><span>Splunk</span><span>IBM QRadar</span><span>Commvault</span><span>Veritas NetBackup</span><span>Intune</span><span>PowerShell</span><span>Python</span><span>ServiceNow</span>
+    <span>Windows Server</span><span>RHEL Linux</span><span>Active Directory</span><span>Microsoft Azure</span><span>VMware ESXi</span><span>Nutanix AHV</span><span>CyberArk PAM</span><span>Qualys</span><span>Rapid7</span><span>Splunk</span><span>IBM QRadar</span><span>Commvault</span><span>Veritas NetBackup</span><span>Intune</span><span>PowerShell</span><span>Python</span><span>ServiceNow</span>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:50px">
+  <div class="stats">
+    <div class="stat reveal"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-label">Years enterprise IT</div></div>
+    <div class="stat reveal d1"><div class="stat-num" data-count="150" data-suffix="+">0</div><div class="stat-label">Production servers</div></div>
+    <div class="stat reveal d2"><div class="stat-num" data-count="1200" data-suffix="+" data-comma="1">0</div><div class="stat-label">VDI machines supported</div></div>
+    <div class="stat reveal d3"><div class="stat-num" data-count="99.9" data-suffix="%" data-decimals="1">0</div><div class="stat-label">Infrastructure availability</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="slide-left">
+      <span class="eyebrow">about_me</span>
+      <h2 class="section-title">Keeping enterprise infrastructure <span class="hl">secure &amp; reliable</span></h2>
+      <p style="margin-top:20px">I'm <strong>Manu D</strong>, a System Administrator with <strong>4+ years of enterprise IT infrastructure experience</strong> at Tata Consultancy Services, administering <strong>150+ production servers</strong> across Windows Server, RHEL Linux and macOS at <strong>99.9% availability</strong>.</p>
+      <p>I work across Active Directory and Group Policy, Microsoft Azure hybrid infrastructure, IIS web applications, and VMware, Nutanix AHV and Hyper-V virtualization. I support <strong>1,200+ VDI machines</strong> and Microsoft Intune endpoint administration under Azure L1 access.</p>
+      <p>I also work in privileged access management with CyberArk, vulnerability management with Qualys and Rapid7, backup with Commvault and Veritas NetBackup, and monitoring with Splunk and IBM QRadar. Through security hardening and PowerShell/Python automation, I reduced security incidents by <strong>30%</strong> and manual operational effort by <strong>40%</strong>.</p>
+    </div>
+    <div class="panel slide-right">
+      <div class="fact"><i class="fas fa-envelope"></i><div><small>Email</small><a href="mailto:manu.d.rise@gmail.com">manu.d.rise@gmail.com</a></div></div>
+      <div class="fact"><i class="fas fa-phone"></i><div><small>Phone</small><span>+91 9344592287</span></div></div>
+      <div class="fact"><i class="fas fa-map-marker-alt"></i><div><small>Location</small><span>Kanyakumari, Tamil Nadu, India</span></div></div>
+      <div class="fact"><i class="fas fa-building"></i><div><small>Current employer</small><span>Tata Consultancy Services (TCS)</span></div></div>
+      <div class="fact"><i class="fas fa-language"></i><div><small>Languages</small><span>English (Professional) · Tamil (Native) · Malayalam (Proficient)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">technical_skills</span>
+      <h2 class="section-title">What I <span class="hl">work with</span></h2>
+      <p class="section-sub">Grouped by area, from my production administration at TCS.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card tilt reveal"><div class="ic"><i class="fab fa-windows"></i></div><h3>Windows Server &amp; Infrastructure</h3>
+        <div class="tags"><span class="tag">Windows Server 2012 R2–2019</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">IPAM (TCPWave)</span><span class="tag">PowerShell</span></div></div>
+      <div class="skill-card tilt reveal d1"><div class="ic"><i class="fab fa-linux"></i></div><h3>Linux Administration</h3>
+        <div class="tags"><span class="tag">RHEL</span><span class="tag">Permissions &amp; users</span><span class="tag">systemd</span><span class="tag">LVM</span><span class="tag">SELinux &amp; FirewallD</span><span class="tag">YUM / DNF / RPM</span><span class="tag">Bash</span></div></div>
+      <div class="skill-card tilt reveal d2"><div class="ic"><i class="fas fa-laptop"></i></div><h3>EUC &amp; Endpoint Management</h3>
+        <div class="tags"><span class="tag">VDI</span><span class="tag">Microsoft Intune</span><span class="tag">SCCM / MECM</span><span class="tag">Windows Autopilot</span><span class="tag">Autopatch</span><span class="tag">BitLocker</span><span class="tag">Jamf Pro</span><span class="tag">macOS</span></div></div>
+      <div class="skill-card tilt reveal"><div class="ic"><i class="fas fa-shield-alt"></i></div><h3>Cybersecurity &amp; Vulnerability Mgmt</h3>
+        <div class="tags"><span class="tag">Qualys</span><span class="tag">Rapid7 Nexpose</span><span class="tag">Security hardening</span><span class="tag">Patch compliance</span><span class="tag">Threat detection</span><span class="tag">CIS Benchmarks</span></div></div>
+      <div class="skill-card tilt reveal d1"><div class="ic"><i class="fas fa-key"></i></div><h3>IAM &amp; Privileged Access</h3>
+        <div class="tags"><span class="tag">CyberArk PAM</span><span class="tag">Microsoft Entra ID</span><span class="tag">RBAC</span><span class="tag">Access provisioning</span><span class="tag">Password vaulting</span><span class="tag">Session monitoring</span></div></div>
+      <div class="skill-card tilt reveal d2"><div class="ic"><i class="fas fa-chart-line"></i></div><h3>SIEM &amp; Monitoring</h3>
+        <div class="tags"><span class="tag">Splunk</span><span class="tag">IBM QRadar</span><span class="tag">Zabbix</span><span class="tag">PRTG</span><span class="tag">Azure Monitor</span><span class="tag">Log Analytics</span></div></div>
+      <div class="skill-card tilt reveal"><div class="ic"><i class="fas fa-cubes"></i></div><h3>Virtualization &amp; VDI</h3>
+        <div class="tags"><span class="tag">VMware ESXi / vCenter</span><span class="tag">Nutanix AHV / Prism</span><span class="tag">Microsoft Hyper-V</span><span class="tag">High availability</span><span class="tag">Workload consolidation</span></div></div>
+      <div class="skill-card tilt reveal d1"><div class="ic"><i class="fas fa-database"></i></div><h3>Backup &amp; Disaster Recovery</h3>
+        <div class="tags"><span class="tag">Commvault</span><span class="tag">Veritas NetBackup</span><span class="tag">Azure Backup</span><span class="tag">Azure Site Recovery</span><span class="tag">Restore testing</span><span class="tag">RPO / RTO</span></div></div>
+      <div class="skill-card tilt reveal d2"><div class="ic"><i class="fas fa-network-wired"></i></div><h3>Networking</h3>
+        <div class="tags"><span class="tag">TCP/IP</span><span class="tag">Subnetting</span><span class="tag">VLAN</span><span class="tag">Firewall &amp; VPN</span><span class="tag">SSL/TLS</span><span class="tag">Connectivity troubleshooting</span></div></div>
+      <div class="skill-card tilt reveal"><div class="ic"><i class="fas fa-cloud"></i></div><h3>Hybrid Cloud</h3>
+        <div class="tags"><span class="tag">Azure IaaS</span><span class="tag">Azure VNet &amp; NSG</span><span class="tag">Entra ID</span><span class="tag">AWS EC2 · IAM · VPC · S3</span><span class="tag">CloudWatch</span></div></div>
+      <div class="skill-card tilt reveal d1"><div class="ic"><i class="fas fa-ticket-alt"></i></div><h3>IT Operations &amp; ITSM</h3>
+        <div class="tags"><span class="tag">ServiceNow</span><span class="tag">ITIL v3/v4</span><span class="tag">Incident &amp; change mgmt</span><span class="tag">Root cause analysis</span><span class="tag">SLA / SLO</span><span class="tag">CMDB</span></div></div>
+      <div class="skill-card tilt reveal d2"><div class="ic"><i class="fas fa-code"></i></div><h3>Automation &amp; Web / DB</h3>
+        <div class="tags"><span class="tag">PowerShell</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">IIS</span><span class="tag">SQL Server · SSMS</span><span class="tag">Health-check automation</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">work_experience</span>
+      <h2 class="section-title">Professional <span class="hl">experience</span></h2>
+      <p class="section-sub">Enterprise infrastructure operations at Tata Consultancy Services.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <article class="job reveal">
+        <div class="job-head">
+          <div><div class="job-title">System Administrator | Infrastructure Operations</div>
+          <div class="job-company">Tata Consultancy Services (TCS), India</div></div>
+          <span class="badge">December 2021 – Present</span>
         </div>
-        <div class="text-small">
-          <div class="mb-1">&copy; Manu D. All rights reserved.</div>
-          <div>Design - <a href="https://templateflip.com/" target="_blank">TemplateFlip</a></div>
+        <div class="job-tools">
+          <span class="tag">Azure</span><span class="tag">Nutanix AHV</span><span class="tag">VMware ESXi</span><span class="tag">Hyper-V</span><span class="tag">CyberArk</span><span class="tag">Commvault</span><span class="tag">NetBackup</span><span class="tag">Splunk</span><span class="tag">QRadar</span><span class="tag">Zabbix</span><span class="tag">PRTG</span><span class="tag">Qualys</span><span class="tag">Rapid7</span><span class="tag">Intune</span><span class="tag">ServiceNow</span>
         </div>
+
+        <div class="group-title">Server administration &amp; lifecycle</div>
+        <ul class="li-reveal">
+          <li>Administered <strong>150+ production servers</strong> running Windows Server 2012 R2/2016/2019, RHEL Linux and macOS across provisioning, configuration, capacity planning, preventive maintenance and decommissioning, sustaining <strong>99.9% availability</strong> against SLA/SLO targets.</li>
+          <li>Managed Active Directory, Group Policy, DNS, DHCP and IPAM (<strong>TCPWave</strong>) day to day using PowerShell; administered RHEL user and permission management, service configuration and YUM/RPM packages.</li>
+        </ul>
+
+        <div class="group-title">VDI, endpoint &amp; web/database support</div>
+        <ul class="li-reveal">
+          <li>Managed <strong>1,200+ VDI machines</strong> supporting training and project functions.</li>
+          <li>Held Azure L1 access supporting Microsoft <strong>Intune</strong> administration, including asset tracking, encryption, policies and groups.</li>
+          <li>Administered <strong>IIS</strong> websites and application pools, managing bindings and <strong>SSL/TLS</strong> certificates, and troubleshooting HTTP errors.</li>
+          <li>Used <strong>SQL Server Management Studio</strong> (SSMS) and basic SQL queries in application support work.</li>
+        </ul>
+
+        <div class="group-title">Hybrid cloud, virtualization &amp; identity</div>
+        <ul class="li-reveal">
+          <li>Provisioned and administered Microsoft <strong>Azure</strong> hybrid infrastructure, including Azure VMs, Virtual Networks, NSGs, Azure Backup, Azure Site Recovery and Microsoft Entra ID.</li>
+          <li>Maintained and optimized <strong>VMware ESXi/vCenter</strong>, <strong>Microsoft Hyper-V</strong> and <strong>Nutanix AHV</strong> platforms, supporting high availability and workload consolidation.</li>
+          <li>Managed identity and privileged access through <strong>CyberArk</strong> and Active Directory, covering account onboarding, password vaulting, session monitoring, and access provisioning and revocation.</li>
+        </ul>
+
+        <div class="group-title">Security, monitoring &amp; incident response</div>
+        <ul class="li-reveal">
+          <li>Reduced security incidents by <strong>30%</strong> through <strong>Qualys</strong> and <strong>Rapid7 Nexpose</strong> vulnerability assessments, coordinated OS patch cycles across 150+ systems, and security hardening.</li>
+          <li>Implemented log aggregation, alerting and performance monitoring with <strong>Splunk</strong>, <strong>IBM QRadar</strong>, <strong>Zabbix</strong>, <strong>PRTG</strong>, Azure Monitor and Log Analytics, enabling earlier anomaly detection and faster incident response.</li>
+          <li>Resolved P1/P2 infrastructure incidents through structured root cause analysis, leading bridge calls and coordinating escalations across infrastructure, network, application and security teams under ITIL processes in <strong>ServiceNow</strong>.</li>
+        </ul>
+
+        <div class="group-title">Backup, automation &amp; documentation</div>
+        <ul class="li-reveal">
+          <li>Coordinated <strong>Commvault</strong> and <strong>Veritas NetBackup</strong> operations, including job scheduling and monitoring, backup validation, restore testing and RPO/RTO compliance checks, supporting disaster recovery and business continuity.</li>
+          <li>Automated server health checks, configuration validation and reporting with <strong>Python</strong> and <strong>PowerShell</strong>, reducing manual operational effort by <strong>40%</strong>.</li>
+          <li>Authored SOPs, runbooks and incident documentation, and delivered knowledge-transfer sessions to junior administrators and new joiners on environment architecture, tools and standard processes.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">education</span>
+      <h2 class="section-title">Academic <span class="hl">background</span></h2>
+    </div>
+    <div class="edu-grid" style="margin-top:30px">
+      <div class="card flip">
+        <div class="meta">2018 – 2021</div>
+        <h3>B.Sc. Computer Science</h3>
+        <p style="color:var(--muted);margin:0 0 10px">Annai Velankanni College, Tamil Nadu, India</p>
+        <p style="margin:0">Bachelor of Science in Computer Science, building a foundation in computing principles, programming, networking and systems administration.</p>
       </div>
-    </footer> -->
+      <div class="card flip d1">
+        <div class="meta">academic_project</div>
+        <h3>Secure Text Communication System</h3>
+        <p style="margin:0">An application that encrypts plain text before transmission and decrypts it with a dedicated program and key, focusing on basic cryptography, secure data transfer and controlled access.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="scripts/mdb.min.js?ver=1.2.1"></script>
-    <script src="scripts/aos.js?ver=1.2.1"></script>
-    <script src="scripts/main.js?ver=1.2.1"></script>
-  </body>
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">certifications</span>
+      <h2 class="section-title">Verified <span class="hl">credentials</span></h2>
+    </div>
+    <div class="cert-grid" style="margin-top:30px">
+      <div class="cert flip"><i class="fas fa-award"></i><div><h4>AWS Certified Solutions Architect – Associate</h4><small>Amazon Web Services</small></div></div>
+      <div class="cert flip d1"><i class="fas fa-award"></i><div><h4>AWS Certified Security – Specialty</h4><small>Amazon Web Services</small></div></div>
+      <div class="cert flip d2"><i class="fas fa-award"></i><div><h4>Microsoft Certified: Azure Administrator Associate (AZ-104)</h4><small>Microsoft</small></div></div>
+      <div class="cert flip"><i class="fas fa-award"></i><div><h4>Microsoft Certified: Azure Fundamentals (AZ-900)</h4><small>Microsoft</small></div></div>
+      <div class="cert flip d1"><i class="fas fa-award"></i><div><h4>Jamf Certified Associate – Jamf Pro</h4><small>Jamf</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="slide-left">
+      <span class="eyebrow">contact</span>
+      <h2 class="section-title">Let's <span class="hl">connect</span></h2>
+      <p class="section-sub" style="margin-bottom:28px">Open to System Administration and infrastructure operations roles. Send a message and I'll get back to you.</p>
+      <div class="panel">
+        <div class="fact"><i class="fas fa-envelope"></i><div><small>Email</small><a href="mailto:manu.d.rise@gmail.com">manu.d.rise@gmail.com</a></div></div>
+        <div class="fact"><i class="fas fa-phone"></i><div><small>Phone</small><span>+91 9344592287</span></div></div>
+        <div class="fact"><i class="fas fa-map-marker-alt"></i><div><small>Location</small><span>Kanyakumari, Tamil Nadu, India</span></div></div>
+        <div class="fact"><i class="fab fa-linkedin-in"></i><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/manu-d-a41522283/" target="_blank" rel="noopener">linkedin.com/in/manu-d-a41522283</a></div></div>
+      </div>
+    </div>
+    <form class="slide-right" action="https://formspree.io/f/mvzvvzqz" method="POST" id="contactForm">
+      <div class="field"><label for="name">name</label><input id="name" name="name" type="text" required></div>
+      <div class="field"><label for="email">email</label><input id="email" name="email" type="email" required></div>
+      <div class="field"><label for="message">message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+      <div class="status" id="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:8px">&gt; manu_d@portfolio:~$ <span id="footerYear"></span></div>
+    <div>&copy; Manu D. All rights reserved. · <a href="#top">back to top</a></div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Typewriter role line
+  const roles = ['System Administrator', 'Windows & Linux Server Admin', 'Infrastructure Operations', 'IT Infrastructure & Security'];
+  const typed = document.getElementById('typed');
+  if (reduce) { typed.textContent = roles[0]; }
+  else {
+    let r = 0, c = 0, del = false;
+    const tick = () => {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!del && c < word.length) { c++; setTimeout(tick, 70); }
+      else if (!del) { del = true; setTimeout(tick, 1600); }
+      else if (c > 0) { c--; setTimeout(tick, 35); }
+      else { del = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    };
+    tick();
+  }
+
+  // Nav + back-to-top on scroll
+  const nav = document.getElementById('nav'), toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    toTop.classList.toggle('show', window.scrollY > 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on view (elements, timeline line, bullet lists)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal,.slide-left,.slide-right,.flip,.li-reveal,#timeline').forEach((el) => {
+    if (reduce) el.classList.add('in'); else io.observe(el);
+  });
+
+  // Count-up stats
+  const fmt = (n, el) => {
+    let s = n.toFixed(parseInt(el.dataset.decimals || '0', 10));
+    if (el.dataset.comma) s = Number(s).toLocaleString('en-US');
+    return s + (el.dataset.suffix || '');
+  };
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = parseFloat(el.dataset.count);
+      if (reduce) { el.textContent = fmt(target, el); countIO.unobserve(el); return; }
+      const start = performance.now(), dur = 1600;
+      const step = (t) => {
+        const p = Math.min((t - start) / dur, 1);
+        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)), el);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
+
+  // 3D tilt + spotlight on skill cards
+  if (!reduce) {
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const b = card.getBoundingClientRect();
+        const x = e.clientX - b.left, y = e.clientY - b.top;
+        card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+        const rx = ((y / b.height) - 0.5) * -8, ry = ((x / b.width) - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+
+    // Cursor glow
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
+  } else {
+    document.getElementById('cursorGlow').style.display = 'none';
+  }
+
+  // Marquee: duplicate content already set; nothing else needed
+
+  // Matrix-style particle field
+  const canvas = document.getElementById('fx');
+  if (!reduce && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    let W, H, pts = [];
+    const resize = () => {
+      W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight;
+      pts = Array.from({ length: Math.min(90, Math.floor(W * H / 22000)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+      }));
+    };
+    resize(); window.addEventListener('resize', resize);
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.fillStyle = 'rgba(57,255,20,0.7)';
+        ctx.fillRect(p.x, p.y, 1.6, 1.6);
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.hypot(dx, dy);
+        if (d < 130) { ctx.strokeStyle = `rgba(57,255,20,${(1 - d / 130) * 0.25})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+      }
+      requestAnimationFrame(draw);
+    };
+    draw();
+  } else if (canvas) { canvas.style.display = 'none'; }
+
+  // Contact form status feedback (Formspree still posts normally)
+  document.getElementById('contactForm').addEventListener('submit', () => {
+    document.getElementById('status').textContent = '> transmitting...';
+  });
+
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+</script>
+</body>
 </html>
